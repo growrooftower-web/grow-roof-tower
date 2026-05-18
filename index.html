@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Grow Roof Tower</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --leaf:       #2d5a27;
+  --leaf-light: #4a8c42;
+  --sprout:     #7bbf6a;
+  --sun:        #e8c547;
+  --cream:      #f5f0e8;
+  --terracotta: #c4613a;
+  --soil:       #3a2a1a;
+  --surface:    #ffffff;
+  --border:     #e4ddd2;
+  --muted:      #8a7a6a;
+  --danger:     #c0392b;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f0ece4;
+  color: var(--soil);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--leaf);
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  color: var(--cream);
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-actions { display: flex; gap: 10px; align-items: center; }
+
+.btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .82rem;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  transition: opacity .15s, transform .12s;
+}
+.btn:hover { opacity: .88; }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.btn-primary   { background: var(--terracotta); color: #fff; }
+.btn-secondary { background: rgba(255,255,255,.15); color: var(--cream); border: 1px solid rgba(255,255,255,.25); }
+.btn-danger    { background: #fdecea; color: var(--danger); }
+
+/* ── LAYOUT ── */
+.layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  min-height: calc(100vh - 56px);
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  background: var(--surface);
+  border-right: 0.5px solid var(--border);
+  overflow-y: auto;
+  padding-bottom: 32px;
+}
+
+.nav-section {
+  padding: 20px 20px 6px;
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  font-size: .875rem;
+  color: #5a4a3a;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: background .12s, border-color .12s;
+}
+.nav-item:hover { background: #faf7f2; }
+.nav-item.active {
+  background: #f2ede4;
+  border-left-color: var(--leaf);
+  color: var(--leaf);
+  font-weight: 500;
+}
+
+.nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+/* ── PANELS ── */
+.panel-area { padding: 28px 32px; overflow-y: auto; }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.panel-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.panel-sub {
+  font-size: .82rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── FORM ELEMENTS ── */
+.field { margin-bottom: 16px; }
+
+.field label {
+  display: block;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .9rem;
+  color: var(--soil);
+  background: var(--surface);
+  outline: none;
+  transition: border-color .15s;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus { border-color: var(--leaf-light); }
+
+.field textarea { resize: vertical; min-height: 72px; line-height: 1.6; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* price special */
+.price-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.price-prefix {
+  padding: 9px 12px;
+  background: #f2ede4;
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.price-input-wrap input {
+  border-radius: 0 6px 6px 0;
+  flex: 1;
+}
+
+/* ── IMAGE UPLOADER ── */
+.img-uploader {
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  position: relative;
+}
+.img-uploader:hover { border-color: var(--leaf-light); background: #f8faf6; }
+.img-uploader input[type=file] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+.img-uploader-icon { font-size: 1.8rem; margin-bottom: 6px; }
+.img-uploader p { font-size: .82rem; color: var(--muted); }
+.img-uploader p strong { color: var(--leaf); }
+
+.img-previews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.img-thumb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 0.5px solid var(--border);
+}
+.img-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.img-thumb .remove-btn {
+  position: absolute;
+  top: 4px; right: 4px;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 22px; height: 22px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.img-thumb.primary-img::after {
+  content: 'Main';
+  position: absolute;
+  bottom: 4px; left: 4px;
+  background: var(--leaf);
+  color: white;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+/* ── FEATURES EDITOR ── */
+.feat-item {
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: #faf8f4;
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+.feat-emoji-input {
+  font-size: 1.4rem;
+  text-align: center;
+  padding: 6px 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+  width: 48px;
+  cursor: pointer;
+}
+.feat-fields { display: flex; flex-direction: column; gap: 8px; }
+.feat-fields input, .feat-fields textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .85rem;
+  outline: none;
+}
+.feat-fields input:focus, .feat-fields textarea:focus { border-color: var(--leaf-light); }
+.feat-fields textarea { min-height: 52px; resize: none; }
+.feat-del {
+  background: none;
+  border: none;
+  color: #c0a090;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+.feat-del:hover { color: var(--danger); }
+
+.add-feat-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .85rem;
+  color: var(--muted);
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+  transition: border-color .15s, color .15s;
+}
+.add-feat-btn:hover { border-color: var(--leaf-light); color: var(--leaf); }
+
+/* ── LIVE PREVIEW ── */
+.preview-wrap {
+  background: var(--cream);
+  border-left: 0.5px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-header {
+  padding: 14px 20px;
+  border-bottom: 0.5px solid var(--border);
+  background: var(--surface);
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: .04em;
+}
+
+.preview-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--sprout);
+}
+
+.preview-body {
+  flex: 1;
+  padding: 28px;
+}
+
+/* Mini preview card */
+.preview-card {
+  background: var(--leaf);
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 360px;
+  margin: 0 auto;
+  box-shadow: 0 4px 24px rgba(0,0,0,.12);
+}
+
+.preview-card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  background: #3a7a34;
+}
+
+.preview-card-img.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+.preview-card-body { padding: 20px; }
+
+.preview-badge {
+  display: inline-block;
+  background: var(--sun);
+  color: var(--soil);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+
+.preview-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  color: var(--cream);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.preview-tagline {
+  font-size: .85rem;
+  color: #b0d4a8;
+  margin-bottom: 6px;
+  font-weight: 300;
+}
+
+.preview-hindi {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem;
+  color: var(--sun);
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.preview-price {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.preview-price-note { font-size: .75rem; color: #b0d4a8; margin-bottom: 16px; }
+
+.preview-cta {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: var(--terracotta);
+  color: white;
+  text-align: center;
+  border-radius: 4px;
+  font-size: .85rem;
+  font-weight: 500;
+  border: none;
+  cursor: default;
+}
+
+.preview-feats {
+  background: var(--soil);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.preview-feat {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.preview-feat-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+.preview-feat h4 {
+  font-size: .82rem;
+  color: var(--cream);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.preview-feat p {
+  font-size: .72rem;
+  color: #9a8878;
+  line-height: 1.4;
+}
+
+/* ── SAVE BAR ── */
+.save-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--soil);
+  color: var(--cream);
+  padding: 12px 28px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .85rem;
+  z-index: 200;
+  animation: slideUp .2s ease;
+}
+
+.save-bar.show { display: flex; }
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* ── TOAST ── */
+#toast {
+  position: fixed;
+  top: 68px; right: 20px;
+  background: var(--soil);
+  color: var(--cream);
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: .82rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  transform: translateY(-6px);
+  z-index: 999;
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+#toast.success { background: var(--leaf); }
+#toast.error   { background: #a03020; }
+
+/* ── SPINNER ── */
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── UNSAVED BADGE ── */
+.unsaved {
+  display: none;
+  background: #fff3cd;
+  color: #7a5a00;
+  font-size: .7rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+.unsaved.show { display: inline-block; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .preview-wrap { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">🌱 Grow Roof Tower — Admin</div>
+  <div class="header-actions">
+    <span class="unsaved" id="unsavedBadge">Unsaved changes</span>
+    <button class="btn btn-secondary" onclick="window.open('grow-roof-tower.html','_blank')">View site ↗</button>
+    <button class="btn btn-primary" id="saveBtn" onclick="saveAll()">Save changes</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR NAV -->
+  <div class="sidebar">
+    <div class="nav-section">Content</div>
+    <div class="nav-item active" onclick="showPanel('hero', this)">
+      <span class="nav-icon">🏠</span> Hero section
+    </div>
+    <div class="nav-item" onclick="showPanel('pricing', this)">
+      <span class="nav-icon">💰</span> Pricing
+    </div>
+    <div class="nav-item" onclick="showPanel('images', this)">
+      <span class="nav-icon">🖼️</span> Images
+    </div>
+    <div class="nav-item" onclick="showPanel('features', this)">
+      <span class="nav-icon">✨</span> Features
+    </div>
+    <div class="nav-section">Settings</div>
+    <div class="nav-item" onclick="showPanel('seo', this)">
+      <span class="nav-icon">🔍</span> SEO & meta
+    </div>
+    <div class="nav-item" onclick="showPanel('danger', this)">
+      <span class="nav-icon">⚠️</span> Danger zone
+    </div>
+  </div>
+
+  <!-- PANELS + PREVIEW -->
+  <div style="display:grid;grid-template-columns:1fr 380px;min-height:calc(100vh - 56px)">
+
+    <div class="panel-area">
+
+      <!-- HERO PANEL -->
+      <div class="panel active" id="panel-hero">
+        <div class="panel-title">Hero section</div>
+        <div class="panel-sub">The first thing visitors see. Keep it clear and compelling.</div>
+
+        <div class="card">
+          <div class="card-title">🏷️ Badge text</div>
+          <div class="field">
+            <label>Badge label</label>
+            <input type="text" id="badge" placeholder="e.g. 🌿 Urban Farming · India" oninput="markUnsaved(); updatePreview()"/>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📝 Headline & tagline</div>
+          <div class="field">
+            <label>Main headline</label>
+            <input type="text" id="headline" placeholder="e.g. Grow fresh food on any rooftop" oninput="markUnsaved(); updatePreview()"/>
+          </div>
+          <div class="field">
+            <label>Italic / highlighted word(s)</label>
+            <input type="text" id="headlineEm" placeholder="e.g. fresh food" oninput="markUnsaved(); updatePreview()"/>
+            <p style="font-size:.75rem;color:var(--muted);margin-top:4px">These words appear in green italic inside the headline.</p>
+          </div>
+          <div class="field">
+            <label>Tagline (English)</label>
+            <input type="text" id="tagline" placeholder="e.g. A vertical tower garden built for Indian homes." oninput="markUnsaved(); updatePreview()"/>
+          </div>
+          <div class="field">
+            <label>Tagline (Hindi)</label>
+            <input type="text" id="taglineHindi" placeholder="e.g. अब अपना खाना खुद उगाओ" oninput="markUnsaved(); updatePreview()"/>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🖱️ CTA button</div>
+          <div class="field">
+            <label>Button text</label>
+            <input type="text" id="ctaText" placeholder="e.g. Order Now" oninput="markUnsaved(); updatePreview()"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRICING PANEL -->
+      <div class="panel" id="panel-pricing">
+        <div class="panel-title">Pricing</div>
+        <div class="panel-sub">Set your product price and shipping note shown in the order modal.</div>
+
+        <div class="card">
+          <div class="card-title">💰 Product price</div>
+          <div class="field">
+            <label>Price</label>
+            <div class="price-input-wrap">
+              <span class="price-prefix">₹</span>
+              <input type="number" id="price" placeholder="1999" min="0" oninput="markUnsaved(); updatePreview()"/>
+            </div>
+          </div>
+          <div class="field">
+            <label>Original / strikethrough price (optional)</label>
+            <div class="price-input-wrap">
+              <span class="price-prefix">₹</span>
+              <input type="number" id="priceOrig" placeholder="2499" min="0" oninput="markUnsaved(); updatePreview()"/>
+            </div>
+          </div>
+          <div class="field">
+            <label>Price note (shown below price)</label>
+            <input type="text" id="priceNote" placeholder="e.g. Free delivery · Includes soil &amp; seeds" oninput="markUnsaved(); updatePreview()"/>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🚚 Order modal note</div>
+          <div class="field">
+            <label>Subtitle shown in order form</label>
+            <input type="text" id="modalNote" placeholder="e.g. Free delivery across India · Ships in 3–5 days" oninput="markUnsaved()"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMAGES PANEL -->
+      <div class="panel" id="panel-images">
+        <div class="panel-title">Images</div>
+        <div class="panel-sub">Upload product photos. The first image is used as the hero image.</div>
+
+        <div class="card">
+          <div class="card-title">📷 Product images</div>
+          <div class="img-uploader" id="uploaderZone">
+            <input type="file" accept="image/*" multiple onchange="handleImageUpload(event)"/>
+            <div class="img-uploader-icon">📁</div>
+            <p><strong>Click to upload</strong> or drag and drop</p>
+            <p>PNG, JPG, WebP up to 5MB each</p>
+          </div>
+          <div class="img-previews" id="imgPreviews"></div>
+          <p style="font-size:.75rem;color:var(--muted);margin-top:10px">
+            Images are stored as Base64 in Firestore. For production, use Firebase Storage and save the download URL instead.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔗 Or use image URL</div>
+          <div class="field">
+            <label>Image URL</label>
+            <input type="url" id="imageUrl" placeholder="https://…" oninput="markUnsaved(); updatePreview()"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURES PANEL -->
+      <div class="panel" id="panel-features">
+        <div class="panel-title">Features</div>
+        <div class="panel-sub">Edit the three selling points shown in the dark strip below the hero.</div>
+
+        <div class="card">
+          <div class="card-title">✨ Feature cards</div>
+          <div id="featList"></div>
+          <button class="add-feat-btn" onclick="addFeature()">+ Add feature</button>
+        </div>
+      </div>
+
+      <!-- SEO PANEL -->
+      <div class="panel" id="panel-seo">
+        <div class="panel-title">SEO & meta</div>
+        <div class="panel-sub">Controls what appears in Google search results and browser tabs.</div>
+
+        <div class="card">
+          <div class="card-title">🔍 Page meta</div>
+          <div class="field">
+            <label>Page title</label>
+            <input type="text" id="metaTitle" placeholder="e.g. Grow Roof Tower — Grow your own food" oninput="markUnsaved()"/>
+          </div>
+          <div class="field">
+            <label>Meta description</label>
+            <textarea id="metaDesc" placeholder="e.g. A vertical tower garden built for Indian homes. Grow spinach, methi, tomatoes and herbs on any rooftop." oninput="markUnsaved()"></textarea>
+          </div>
+          <div class="field">
+            <label>Keywords (comma-separated)</label>
+            <input type="text" id="metaKeywords" placeholder="e.g. rooftop garden, tower garden India, terrace farming" oninput="markUnsaved()"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- DANGER ZONE -->
+      <div class="panel" id="panel-danger">
+        <div class="panel-title">Danger zone</div>
+        <div class="panel-sub">Irreversible actions. Be careful.</div>
+
+        <div class="card" style="border-color:#f5c6c6">
+          <div class="card-title" style="color:#a03020">⚠️ Reset content</div>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">
+            Resets all admin panel fields to their default values. Does not affect orders already placed.
+          </p>
+          <button class="btn btn-danger" onclick="resetToDefaults()">Reset to defaults</button>
+        </div>
+      </div>
+
+    </div><!-- /panel-area -->
+
+    <!-- LIVE PREVIEW -->
+    <div class="preview-wrap">
+      <div class="preview-header">
+        <div class="preview-dot"></div>
+        Live preview
+      </div>
+      <div class="preview-body">
+        <div class="preview-card">
+          <div class="preview-card-img placeholder" id="prevImg">🌱</div>
+          <div class="preview-card-body">
+            <div class="preview-badge" id="prevBadge">🌿 Urban Farming · India</div>
+            <div class="preview-title" id="prevTitle">Grow <em style="color:#7bbf6a;font-style:italic">fresh food</em> on any rooftop</div>
+            <div class="preview-tagline" id="prevTagline">A vertical tower garden built for Indian homes.</div>
+            <div class="preview-hindi" id="prevHindi">अब अपना खाना खुद उगाओ</div>
+            <div class="preview-price" id="prevPrice">₹1,999</div>
+            <div class="preview-price-note" id="prevPriceNote">Free delivery · Includes soil &amp; seeds</div>
+            <button class="preview-cta" id="prevCta">Order Now →</button>
+          </div>
+          <div class="preview-feats" id="prevFeats"></div>
+        </div>
+        <p style="font-size:.72rem;color:var(--muted);text-align:center;margin-top:14px">Preview — not actual page size</p>
+      </div>
+    </div>
+
+  </div><!-- /inner grid -->
+</div><!-- /layout -->
+
+<!-- SAVE BAR -->
+<div class="save-bar" id="saveBar">
+  <span>You have unsaved changes</span>
+  <div style="display:flex;gap:10px">
+    <button class="btn btn-secondary" onclick="discardChanges()">Discard</button>
+    <button class="btn btn-primary" onclick="saveAll()">Save now</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+/* ── CONFIG ── */
+const firebaseConfig = {
+  apiKey:            "XXXX",
+  authDomain:        "XXXX",
+  projectId:         "XXXX",
+  storageBucket:     "XXXX",
+  messagingSenderId: "XXXX",
+  appId:             "XXXX"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+const CONTENT_DOC = doc(db, "siteConfig", "content");
+
+/* ── DEFAULTS ── */
+const DEFAULTS = {
+  badge:         "🌿 Urban Farming · India",
+  headline:      "Grow fresh food on any rooftop",
+  headlineEm:    "fresh food",
+  tagline:       "A vertical tower garden built for Indian homes.",
+  taglineHindi:  "अब अपना खाना खुद उगाओ",
+  ctaText:       "Order Now",
+  price:         "1999",
+  priceOrig:     "2499",
+  priceNote:     "Free delivery · Includes soil & seeds",
+  modalNote:     "Free delivery across India · Ships in 3–5 days",
+  imageUrl:      "",
+  metaTitle:     "Grow Roof Tower — Grow your own food",
+  metaDesc:      "A vertical tower garden built for Indian homes.",
+  metaKeywords:  "rooftop garden, tower garden India, terrace farming",
+  features: [
+    { icon: "💧", title: "Self-watering system",   desc: "Built-in reservoir keeps plants hydrated for days. No daily watering needed." },
+    { icon: "🏙️", title: "Rooftop-ready design",   desc: "Compact vertical layout fits any terrace or balcony." },
+    { icon: "🌾", title: "Organic & chemical-free", desc: "Soil and seeds included. Grow pesticide-free vegetables at home." }
+  ],
+  images: []
+};
+
+let state   = JSON.parse(JSON.stringify(DEFAULTS));
+let unsaved = false;
+
+/* ── LOAD FROM FIRESTORE ── */
+async function loadContent() {
+  try {
+    const snap = await getDoc(CONTENT_DOC);
+    if (snap.exists()) {
+      const data = snap.data();
+      Object.keys(DEFAULTS).forEach(k => {
+        if (data[k] !== undefined) state[k] = data[k];
+      });
+    }
+  } catch (e) {
+    showToast("Could not load from Firestore — using defaults.", "error");
+  }
+  populateFields();
+  renderFeatList();
+  renderImgPreviews();
+  updatePreview();
+}
+
+/* ── POPULATE FORM FIELDS ── */
+function populateFields() {
+  const ids = ['badge','headline','headlineEm','tagline','taglineHindi','ctaText',
+               'price','priceOrig','priceNote','modalNote','imageUrl',
+               'metaTitle','metaDesc','metaKeywords'];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = state[id] || '';
+  });
+}
+
+/* ── FEATURES ── */
+window.renderFeatList = function() {
+  const list = document.getElementById('featList');
+  list.innerHTML = state.features.map((f, i) => `
+    <div class="feat-item" id="feat-${i}">
+      <input class="feat-emoji-input" type="text" value="${esc(f.icon)}"
+        oninput="updateFeat(${i},'icon',this.value)" maxlength="4" title="Emoji icon"/>
+      <div class="feat-fields">
+        <input type="text" placeholder="Feature title" value="${esc(f.title)}"
+          oninput="updateFeat(${i},'title',this.value)"/>
+        <textarea placeholder="Description" oninput="updateFeat(${i},'desc',this.value)">${esc(f.desc)}</textarea>
+      </div>
+      <button class="feat-del" onclick="deleteFeat(${i})" title="Remove">✕</button>
+    </div>
+  `).join('');
+};
+
+window.updateFeat = function(i, key, val) {
+  state.features[i][key] = val;
+  markUnsaved();
+  updatePreview();
+};
+
+window.addFeature = function() {
+  state.features.push({ icon: "🌱", title: "New feature", desc: "Describe this feature." });
+  renderFeatList();
+  markUnsaved();
+  updatePreview();
+};
+
+window.deleteFeat = function(i) {
+  state.features.splice(i, 1);
+  renderFeatList();
+  markUnsaved();
+  updatePreview();
+};
+
+/* ── IMAGE HANDLING ── */
+window.handleImageUpload = function(e) {
+  const files = Array.from(e.target.files);
+  files.forEach(file => {
+    if (file.size > 5 * 1024 * 1024) { showToast('Image too large (max 5MB)', 'error'); return; }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      state.images.push(ev.target.result);
+      renderImgPreviews();
+      markUnsaved();
+      updatePreview();
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+};
+
+window.renderImgPreviews = function() {
+  const wrap = document.getElementById('imgPreviews');
+  wrap.innerHTML = state.images.map((src, i) => `
+    <div class="img-thumb ${i === 0 ? 'primary-img' : ''}">
+      <img src="${src}" alt="Product image ${i+1}"/>
+      <button class="remove-btn" onclick="removeImg(${i})">✕</button>
+    </div>
+  `).join('');
+};
+
+window.removeImg = function(i) {
+  state.images.splice(i, 1);
+  renderImgPreviews();
+  markUnsaved();
+  updatePreview();
+};
+
+/* ── LIVE PREVIEW ── */
+window.updatePreview = function() {
+  readFields();
+
+  document.getElementById('prevBadge').textContent   = state.badge;
+  document.getElementById('prevTagline').textContent = state.tagline;
+  document.getElementById('prevHindi').textContent   = state.taglineHindi;
+  document.getElementById('prevCta').textContent     = (state.ctaText || 'Order Now') + ' →';
+  document.getElementById('prevPriceNote').textContent = state.priceNote;
+
+  // Headline with em
+  const headline = state.headline || '';
+  const em       = state.headlineEm || '';
+  const titleEl  = document.getElementById('prevTitle');
+  if (em && headline.includes(em)) {
+    const parts = headline.split(em);
+    titleEl.innerHTML = esc(parts[0]) +
+      `<em style="color:#7bbf6a;font-style:italic">${esc(em)}</em>` +
+      esc(parts[1] || '');
+  } else {
+    titleEl.textContent = headline;
+  }
+
+  // Price
+  const p = state.price ? '₹' + Number(state.price).toLocaleString('en-IN') : '';
+  const o = state.priceOrig ? '<s style="font-size:1rem;opacity:.55">₹' + Number(state.priceOrig).toLocaleString('en-IN') + '</s> ' : '';
+  document.getElementById('prevPrice').innerHTML = o + p;
+
+  // Image
+  const imgEl = document.getElementById('prevImg');
+  const imgSrc = state.images[0] || state.imageUrl;
+  if (imgSrc) {
+    imgEl.innerHTML = `<img src="${imgSrc}" style="width:100%;height:200px;object-fit:cover;display:block"/>`;
+  } else {
+    imgEl.innerHTML = '🌱';
+    imgEl.className = 'preview-card-img placeholder';
+  }
+
+  // Features
+  document.getElementById('prevFeats').innerHTML = state.features.map(f => `
+    <div class="preview-feat">
+      <span class="preview-feat-icon">${f.icon}</span>
+      <div>
+        <h4>${esc(f.title)}</h4>
+        <p>${esc(f.desc)}</p>
+      </div>
+    </div>
+  `).join('');
+};
+
+/* ── READ FIELDS INTO STATE ── */
+function readFields() {
+  ['badge','headline','headlineEm','tagline','taglineHindi','ctaText',
+   'price','priceOrig','priceNote','modalNote','imageUrl',
+   'metaTitle','metaDesc','metaKeywords'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) state[id] = el.value;
+  });
+}
+
+/* ── SAVE ── */
+window.saveAll = async function() {
+  readFields();
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Saving…';
+
+  try {
+    await setDoc(CONTENT_DOC, { ...state, updatedAt: serverTimestamp() });
+    unsaved = false;
+    document.getElementById('unsavedBadge').classList.remove('show');
+    document.getElementById('saveBar').classList.remove('show');
+    showToast('Changes saved!', 'success');
+  } catch (e) {
+    console.error(e);
+    showToast('Save failed — check Firestore rules.', 'error');
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = 'Save changes';
+};
+
+/* ── DISCARD ── */
+window.discardChanges = function() {
+  if (!confirm('Discard all unsaved changes?')) return;
+  state   = JSON.parse(JSON.stringify(DEFAULTS));
+  unsaved = false;
+  document.getElementById('unsavedBadge').classList.remove('show');
+  document.getElementById('saveBar').classList.remove('show');
+  populateFields();
+  renderFeatList();
+  renderImgPreviews();
+  updatePreview();
+};
+
+/* ── RESET ── */
+window.resetToDefaults = function() {
+  if (!confirm('Reset all content to defaults? This cannot be undone.')) return;
+  state = JSON.parse(JSON.stringify(DEFAULTS));
+  populateFields();
+  renderFeatList();
+  renderImgPreviews();
+  updatePreview();
+  markUnsaved();
+  showToast('Reset to defaults — save to apply.', 'success');
+};
+
+/* ── UNSAVED FLAG ── */
+window.markUnsaved = function() {
+  unsaved = true;
+  document.getElementById('unsavedBadge').classList.add('show');
+  document.getElementById('saveBar').classList.add('show');
+};
+
+/* ── NAV ── */
+window.showPanel = function(id, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  el.classList.add('active');
+};
+
+/* ── HELPERS ── */
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+let toastTimer;
+window.showToast = function(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className   = 'show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.className = '', 2800);
+};
+
+/* ── WARN ON UNLOAD ── */
+window.addEventListener('beforeunload', e => {
+  if (unsaved) { e.preventDefault(); e.returnValue = ''; }
+});
+
+/* ── INIT ── */
+loadContent();
+</script>
+</body>
+</html>
